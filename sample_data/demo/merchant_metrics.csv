@@ -1,0 +1,2 @@
+merchant_id,period_start,period_end,gross_sales,discounts,cancellation_value,net_sales,settled_cash,pending_settlements,pending_settlements_gross,total_refunds,contribution_profit,contribution_margin,operating_overhead,operating_profit,operating_margin,refund_risk_score,merchant_health_score,cash_runway_days,healthy_orders_pct,last_updated
+M001,2026-01-17,2026-07-17,1377542,52041.75,18065.47,1307434.78,1123012.03,58412.36,65806.23,98524.1,97720.14,0.0808,1053500,-955779.86,-0.7906,68,74,12,0.9104,2026-07-17

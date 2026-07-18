@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "cashflowForecast",
+  "position": {
+    "x": 25,
+    "y": 285,
+    "z": 1017,
+    "width": 1230,
+    "height": 380,
+    "tabOrder": 17
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily Cashflow"
+                    }
+                  },
+                  "Property": "forecast_date"
+                }
+              },
+              "queryRef": "Daily Cashflow.forecast_date",
+              "nativeQueryRef": "forecast_date"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Forecast Closing Cash"
+                }
+              },
+              "queryRef": "Measures.Forecast Closing Cash",
+              "nativeQueryRef": "Forecast Closing Cash"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Expected Inflows"
+                }
+              },
+              "queryRef": "Measures.Expected Inflows",
+              "nativeQueryRef": "Expected Inflows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Expected Outflows"
+                }
+              },
+              "queryRef": "Measures.Expected Outflows",
+              "nativeQueryRef": "Expected Outflows"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

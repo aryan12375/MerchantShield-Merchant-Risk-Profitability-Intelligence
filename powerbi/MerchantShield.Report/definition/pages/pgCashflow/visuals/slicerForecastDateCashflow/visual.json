@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "slicerForecastDateCashflow",
+  "position": {
+    "x": 405,
+    "y": 25,
+    "z": 1012,
+    "width": 420,
+    "height": 80,
+    "tabOrder": 12
+  },
+  "annotations": [
+    {
+      "name": "MerchantShieldFilterScope",
+      "value": "Page-scoped forecast-date context for Daily Cashflow visuals; settlement event dates remain separate."
+    }
+  ],
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily Cashflow"
+                    }
+                  },
+                  "Property": "forecast_date"
+                }
+              },
+              "queryRef": "Daily Cashflow.forecast_date",
+              "nativeQueryRef": "Cash forecast date"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

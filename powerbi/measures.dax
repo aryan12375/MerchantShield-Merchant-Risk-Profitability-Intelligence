@@ -1,0 +1,269 @@
+// MerchantShield measure source.
+// Prerequisite: create the Measures table and model fields described in model.md.
+// Paste definitions into Power BI DAX Query View, then use "Update model" where supported,
+// or create measures individually with the expression to the right of each equals sign.
+
+DEFINE
+    // 01 Sales and profit — backend-approved allocated profitability fact
+    MEASURE 'Measures'[Gross Sales] =
+        SUM('FactProductProfitability'[gross_sales])
+
+    MEASURE 'Measures'[Discount Amount] =
+        SUM('FactProductProfitability'[discount_amount])
+
+    MEASURE 'Measures'[Cancelled Sales] =
+        SUM('FactProductProfitability'[cancelled_sales])
+
+    MEASURE 'Measures'[Net Sales] =
+        SUM('FactProductProfitability'[net_sales])
+
+    MEASURE 'Measures'[Refund Amount] =
+        SUM('FactProductProfitability'[refund_amount])
+
+    MEASURE 'Measures'[Return Adjusted Revenue] =
+        SUM('FactProductProfitability'[return_adjusted_revenue])
+
+    MEASURE 'Measures'[Product Cost] =
+        SUM('FactProductProfitability'[product_cost])
+
+    MEASURE 'Measures'[Advertising Cost] =
+        SUM('FactProductProfitability'[advertising_cost])
+
+    MEASURE 'Measures'[Marketplace Fees] =
+        SUM('FactProductProfitability'[marketplace_fee])
+
+    MEASURE 'Measures'[Payment Fees] =
+        SUM('FactProductProfitability'[payment_fee])
+
+    MEASURE 'Measures'[Delivery Cost] =
+        SUM('FactProductProfitability'[delivery_cost])
+
+    MEASURE 'Measures'[Contribution Profit] =
+        SUM('FactProductProfitability'[contribution_profit])
+
+    MEASURE 'Measures'[Contribution Margin %] =
+        DIVIDE(
+            [Contribution Profit],
+            [Return Adjusted Revenue]
+        )
+
+    MEASURE 'Measures'[Average Order Value] =
+        DIVIDE(
+            [Net Sales],
+            SUM('FactProductProfitability'[eligible_order_count])
+        )
+
+    MEASURE 'Measures'[Refund Rate %] =
+        DIVIDE(
+            SUM('FactProductProfitability'[refunded_order_count]),
+            SUM('FactProductProfitability'[delivered_order_count])
+        )
+
+    MEASURE 'Measures'[Negative Margin Products] =
+        COUNTROWS(
+            FILTER(
+                VALUES('DimProduct'[product_key]),
+                CALCULATE([Contribution Profit]) < 0
+            )
+        )
+
+    MEASURE 'Measures'[Inventory Days Cover] =
+        DIVIDE(
+            SUMX(
+                'FactProductProfitability',
+                'FactProductProfitability'[inventory_days_cover]
+                    * 'FactProductProfitability'[return_adjusted_revenue]
+            ),
+            [Return Adjusted Revenue]
+        )
+
+    // 02 Payments and settlements
+    MEASURE 'Measures'[Collected Payments] =
+        CALCULATE(
+            SUM('FactPayment'[amount]),
+            KEEPFILTERS('FactPayment'[payment_status] = "paid")
+        )
+
+    MEASURE 'Measures'[Failed Payment Attempts] =
+        CALCULATE(
+            COUNTROWS('FactPayment'),
+            KEEPFILTERS('FactPayment'[payment_status] = "failed")
+        )
+
+    MEASURE 'Measures'[Payment Failure Rate %] =
+        DIVIDE(
+            [Failed Payment Attempts],
+            COUNTROWS('FactPayment')
+        )
+
+    MEASURE 'Measures'[Settled Cash] =
+        CALCULATE(
+            SUM('FactSettlement'[settled_amount]),
+            KEEPFILTERS('FactSettlement'[status] = "settled")
+        )
+
+    MEASURE 'Measures'[Pending Settlement Amount] =
+        CALCULATE(
+            SUM('FactSettlement'[settled_amount]),
+            KEEPFILTERS(
+                'FactSettlement'[status]
+                    IN { "pending", "delayed", "on_hold", "partial" }
+            )
+        )
+
+    MEASURE 'Measures'[Delayed Settlement Amount] =
+        CALCULATE(
+            SUM('FactSettlement'[settled_amount]),
+            KEEPFILTERS('FactSettlement'[status] = "delayed")
+        )
+
+    MEASURE 'Measures'[Reserve Held] =
+        SUM('FactSettlement'[reserve_held])
+
+    MEASURE 'Measures'[Settlement Fees] =
+        SUM('FactSettlement'[platform_fee])
+            + SUM('FactSettlement'[payment_fee])
+
+    MEASURE 'Measures'[Average Settlement Delay Days] =
+        AVERAGE('FactSettlement'[settlement_delay_days])
+
+    MEASURE 'Measures'[Reconciliation Gap] =
+        SUM('FactSettlement'[reconciliation_gap])
+
+    MEASURE 'Measures'[Reconciled Settlement %] =
+        DIVIDE(
+            CALCULATE(
+                COUNTROWS('FactSettlement'),
+                ABS('FactSettlement'[reconciliation_gap]) <= 1
+            ),
+            COUNTROWS('FactSettlement')
+        )
+
+    // 03 Cash flow
+    MEASURE 'Measures'[Analysis As Of Date] =
+        MAX('FactMerchantMetrics'[as_of_date])
+
+    MEASURE 'Measures'[Available Cash] =
+        MAX('FactMerchantMetrics'[available_cash])
+
+    MEASURE 'Measures'[Known Forecast Inflows] =
+        SUM('FactDailyCashflow'[known_inflows])
+
+    MEASURE 'Measures'[Estimated Forecast Inflows] =
+        SUM('FactDailyCashflow'[estimated_inflows])
+
+    MEASURE 'Measures'[Known Forecast Outflows] =
+        SUM('FactDailyCashflow'[known_outflows])
+
+    MEASURE 'Measures'[Estimated Forecast Outflows] =
+        SUM('FactDailyCashflow'[estimated_outflows])
+
+    MEASURE 'Measures'[Forecast Net Movement] =
+        [Known Forecast Inflows]
+            + [Estimated Forecast Inflows]
+            - [Known Forecast Outflows]
+            - [Estimated Forecast Outflows]
+
+    MEASURE 'Measures'[Projected Closing Cash] =
+        CALCULATE(
+            MAX('FactDailyCashflow'[closing_cash]),
+            LASTDATE('DimDate'[Date])
+        )
+
+    MEASURE 'Measures'[Minimum Forecast Cash] =
+        MIN('FactDailyCashflow'[closing_cash])
+
+    MEASURE 'Measures'[First Forecast Shortage Date] =
+        MINX(
+            FILTER(
+                ALLSELECTED('FactDailyCashflow'),
+                'FactDailyCashflow'[closing_cash] < 0
+            ),
+            'FactDailyCashflow'[forecast_date]
+        )
+
+    MEASURE 'Measures'[Cash Runway Days] =
+        VAR ShortageDate = [First Forecast Shortage Date]
+        VAR AsOfDate = [Analysis As Of Date]
+        RETURN
+            IF(
+                ISBLANK(ShortageDate) || ISBLANK(AsOfDate),
+                BLANK(),
+                DATEDIFF(AsOfDate, ShortageDate, DAY)
+            )
+
+    // 04 Returns and risk
+    MEASURE 'Measures'[Open Risk Alerts] =
+        CALCULATE(
+            COUNTROWS('FactRiskAlert'),
+            KEEPFILTERS('FactRiskAlert'[status] = "open")
+        )
+
+    MEASURE 'Measures'[High Risk Alerts] =
+        CALCULATE(
+            COUNTROWS('FactRiskAlert'),
+            KEEPFILTERS('FactRiskAlert'[status] = "open"),
+            KEEPFILTERS('FactRiskAlert'[severity] IN { "high", "critical" })
+        )
+
+    MEASURE 'Measures'[Average Open Risk Score] =
+        CALCULATE(
+            AVERAGE('FactRiskAlert'[risk_score]),
+            KEEPFILTERS('FactRiskAlert'[status] = "open")
+        )
+
+    MEASURE 'Measures'[Risk Amount for Review] =
+        CALCULATE(
+            SUM('FactRiskAlert'[affected_amount]),
+            KEEPFILTERS('FactRiskAlert'[status] = "open")
+        )
+
+    MEASURE 'Measures'[Merchant Health Score] =
+        MAX('FactMerchantMetrics'[health_score])
+
+    // 05 Data quality
+    MEASURE 'Measures'[Data Quality Score] =
+        MAX('FactMerchantMetrics'[data_quality_score])
+
+    MEASURE 'Measures'[Critical Data Issues] =
+        CALCULATE(
+            COUNTROWS('FactValidationIssue'),
+            KEEPFILTERS('FactValidationIssue'[severity] = "critical")
+        )
+
+    MEASURE 'Measures'[Records Excluded] =
+        CALCULATE(
+            COUNTROWS('FactValidationIssue'),
+            KEEPFILTERS('FactValidationIssue'[disposition] = "excluded")
+        )
+
+    MEASURE 'Measures'[Affected Data Value] =
+        SUM('FactValidationIssue'[affected_amount])
+
+    // 06 Recommendations
+    MEASURE 'Measures'[Open Recommendations] =
+        CALCULATE(
+            COUNTROWS('FactRecommendation'),
+            KEEPFILTERS(
+                'FactRecommendation'[status]
+                    IN { "new", "planned", "in_review" }
+            )
+        )
+
+    MEASURE 'Measures'[Potential Recommendation Impact] =
+        CALCULATE(
+            SUM('FactRecommendation'[impact_amount]),
+            KEEPFILTERS(
+                'FactRecommendation'[status]
+                    IN { "new", "planned", "in_review" }
+            )
+        )
+
+EVALUATE
+    ROW(
+        "Gross Sales", [Gross Sales],
+        "Contribution Profit", [Contribution Profit],
+        "Settled Cash", [Settled Cash],
+        "Minimum Forecast Cash", [Minimum Forecast Cash],
+        "High Risk Alerts", [High Risk Alerts]
+    )

@@ -1,0 +1,80 @@
+name: merchantshield
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-merchantshield}
+      POSTGRES_USER: ${POSTGRES_USER:-merchantshield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-merchantshield-local-only}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - merchantshield-postgres:/var/lib/postgresql/data
+      # PostgreSQL executes these lexically ordered scripts exactly once when
+      # the data volume is first initialised. The API's SQLAlchemy create_all is
+      # idempotent against this schema and therefore does not race or replace it.
+      - ./sql/create_tables.sql:/docker-entrypoint-initdb.d/10-create_tables.sql:ro
+      - ./sql/views.sql:/docker-entrypoint-initdb.d/20-create_views.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-merchantshield} -d ${POSTGRES_DB:-merchantshield}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      MERCHANTSHIELD_ENV: ${MERCHANTSHIELD_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-merchantshield}:${POSTGRES_PASSWORD:-merchantshield-local-only}@db:5432/${POSTGRES_DB:-merchantshield}
+      CORS_ORIGINS: http://localhost:${STREAMLIT_SERVER_PORT:-8501}
+      AUTO_SEED_DEMO: ${AUTO_SEED_DEMO:-true}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-26214400}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    environment:
+      MERCHANTSHIELD_API_URL: http://api:8000
+      STREAMLIT_SERVER_PORT: 8501
+    ports:
+      - "${STREAMLIT_SERVER_PORT:-8501}:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  merchantshield-postgres:

@@ -1,0 +1,1 @@
+"""MerchantShield Streamlit frontend."""

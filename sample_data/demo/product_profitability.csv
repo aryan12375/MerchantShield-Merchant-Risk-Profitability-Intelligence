@@ -1,0 +1,9 @@
+merchant_id,product_id,sku,product_name,category,gross_revenue,discount_amount,cancellation_value,refunded_revenue,product_cost,platform_fees,delivery_cost,advertising,actual_contribution_profit,contribution_margin,return_rate,inventory_on_hand,inventory_days
+M001,P001,MS-RUN-01,UrbanFlex Running Shoes,Footwear,199920,7946.82,0,30382.84,84000,18830.87,11600,58456.62,-11297.15,-0.0699,0.1831,152,152
+M001,P002,MS-TEE-02,Everyday Cotton Tee,Apparel,72819,2867.81,2517.2,4543.55,24180,6888.89,5850,39061.32,-13089.77,-0.2081,0.0714,286,286
+M001,P003,MS-DEN-03,Essential Denim Jacket,Apparel,207837,5113.45,3299,30495.96,89900,20322.27,7750,34797.39,16158.93,0.0957,0.18,86,86
+M001,P004,MS-AUD-04,Aura Wireless Earbuds,Electronics,218322,11168.01,2799,7837.2,101640,20184.36,6545,36454.77,31693.66,0.1613,0.0455,134,134
+M001,P005,MS-TOT-05,Minimal Leather Tote,Accessories,136338,3980.19,4134.12,10995,53400,12324.81,6600,39893.75,5010.13,0.0427,0.1176,101,101
+M001,P006,MS-WAT-06,SmartFit Watch S2,Electronics,354929,15696.86,0,8748.25,193120,31589.5,6745,35760.48,63268.91,0.1914,0.0313,74,74
+M001,P007,MS-LMP-07,HomeDesk Focus Lamp,Home,108243,3266.28,1899,2943.45,40880,11572.74,7840,36483.73,3357.8,0.0335,0.0444,118,118
+M001,P008,MS-FLS-08,Travel Hydration Flask,Home,79134,2002.33,3417.15,2577.85,24570,6328.16,5670,31950.88,2617.63,0.0368,0.0385,242,242

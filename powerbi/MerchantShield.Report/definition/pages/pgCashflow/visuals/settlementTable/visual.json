@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "settlementTable",
+  "position": {
+    "x": 25,
+    "y": 690,
+    "z": 1018,
+    "width": 1230,
+    "height": 260,
+    "tabOrder": 18
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlements"
+                    }
+                  },
+                  "Property": "settlement_id"
+                }
+              },
+              "queryRef": "Settlements.settlement_id",
+              "nativeQueryRef": "settlement_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlements"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "Settlements.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlements"
+                    }
+                  },
+                  "Property": "settlement_date"
+                }
+              },
+              "queryRef": "Settlements.settlement_date",
+              "nativeQueryRef": "settlement_date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlements"
+                    }
+                  },
+                  "Property": "gross_amount"
+                }
+              },
+              "queryRef": "Settlements.gross_amount",
+              "nativeQueryRef": "gross_amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlements"
+                    }
+                  },
+                  "Property": "settled_amount"
+                }
+              },
+              "queryRef": "Settlements.settled_amount",
+              "nativeQueryRef": "settled_amount"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

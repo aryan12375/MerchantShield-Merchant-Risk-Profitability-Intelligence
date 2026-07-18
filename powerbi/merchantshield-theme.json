@@ -1,0 +1,102 @@
+{
+  "name": "MerchantShield Premium",
+  "dataColors": [
+    "#0B315E",
+    "#11A88A",
+    "#FF7A32",
+    "#527DB7",
+    "#8B6FC0",
+    "#39A7C8",
+    "#E7A93B",
+    "#EF4B4B"
+  ],
+  "background": "#F5F7FA",
+  "foreground": "#14213D",
+  "tableAccent": "#0B315E",
+  "good": "#11A88A",
+  "neutral": "#FF7A32",
+  "bad": "#EF4B4B",
+  "minimum": "#E8F5F2",
+  "center": "#FFB680",
+  "maximum": "#EF4B4B",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#071E3D"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#071E3D"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#0B315E"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#14213D"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E5EAF0"
+              }
+            }
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#071E3D"
+              }
+            },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 12,
+            "alignment": "left"
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F7FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

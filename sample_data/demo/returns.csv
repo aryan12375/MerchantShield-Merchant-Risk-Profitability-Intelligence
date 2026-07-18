@@ -1,0 +1,49 @@
+return_id,order_id,product_id,customer_id,return_date,refund_amount,reason,status
+RET-0001,ORD-00001,P003,C001,2026-04-18,3510.14,Repeated refund pattern,processed
+RET-0002,ORD-00014,P002,C031,2026-02-09,899,Size or fit issue,processed
+RET-0003,ORD-00020,P001,C040,2026-02-23,1999.2,Quality concern,pending
+RET-0004,ORD-00032,P003,C019,2026-06-14,3134.05,Size or fit issue,processed
+RET-0005,ORD-00034,P005,C002,2026-03-08,2418.9,Changed mind,processed
+RET-0006,ORD-00037,P003,C004,2026-04-30,1814.45,Size or fit issue,processed
+RET-0007,ORD-00053,P001,C061,2026-05-04,2499,Quality concern,processed
+RET-0008,ORD-00061,P001,C053,2026-05-16,1374.45,Quality concern,processed
+RET-0009,ORD-00075,P008,C030,2026-02-23,659.45,Damaged in transit,processed
+RET-0010,ORD-00082,P008,C036,2026-05-11,593.5,Size or fit issue,processed
+RET-0011,ORD-00089,P002,C015,2026-03-02,632.9,Size or fit issue,processed
+RET-0012,ORD-00092,P002,C002,2026-07-10,719.2,Repeated refund pattern,pending
+RET-0013,ORD-00115,P007,C021,2026-03-27,1899,Damaged in transit,processed
+RET-0014,ORD-00126,P004,C029,2026-07-09,2799,Not as described,processed
+RET-0015,ORD-00134,P005,C067,2026-04-24,2418.9,Quality concern,processed
+RET-0016,ORD-00138,P001,C003,2026-03-02,2499,Repeated refund pattern,processed
+RET-0017,ORD-00153,P001,C015,2026-02-28,2374.05,Changed mind,processed
+RET-0018,ORD-00169,P005,C022,2026-03-14,1209.45,Size or fit issue,pending
+RET-0019,ORD-00174,P005,C024,2026-03-09,1209.45,Changed mind,processed
+RET-0020,ORD-00187,P003,C045,2026-02-08,1814.45,Quality concern,processed
+RET-0021,ORD-00219,P008,C052,2026-05-22,1139.05,Size or fit issue,processed
+RET-0022,ORD-00220,P004,C029,2026-03-06,2799,Quality concern,processed
+RET-0023,ORD-00225,P003,C026,2026-05-23,2639.2,Not as described,pending
+RET-0024,ORD-00229,P002,C001,2026-06-09,1438.4,Not as described,pending
+RET-0025,ORD-00238,P003,C005,2026-05-11,3299,Not as described,processed
+RET-0026,ORD-00246,P008,C071,2026-06-08,1918.4,Changed mind,processed
+RET-0027,ORD-00269,P002,C057,2026-04-02,719.2,Quality concern,pending
+RET-0028,ORD-00272,P001,C043,2026-06-18,2499,Quality concern,processed
+RET-0029,ORD-00274,P001,C004,2026-02-20,2419.03,Repeated refund pattern,processed
+RET-0030,ORD-00275,P002,C005,2026-04-18,854.05,Repeated refund pattern,processed
+RET-0031,ORD-00297,P003,C011,2026-02-14,3299,Changed mind,processed
+RET-0032,ORD-00304,P001,C068,2026-04-05,1374.45,Quality concern,processed
+RET-0033,ORD-00309,P004,C014,2026-05-09,2239.2,Damaged in transit,processed
+RET-0034,ORD-00313,P007,C010,2026-06-20,1044.45,Changed mind,processed
+RET-0035,ORD-00330,P004,C043,2026-04-14,2799,Changed mind,processed
+RET-0036,ORD-00354,P005,C041,2026-06-20,1759.2,Not as described,processed
+RET-0037,ORD-00355,P006,C012,2026-07-21,4749.05,Quality concern,processed
+RET-0038,ORD-00362,P001,C003,2026-06-30,4398.24,Changed mind,processed
+RET-0039,ORD-00364,P005,C025,2026-07-19,1979.1,Not as described,pending
+RET-0040,ORD-00365,P003,C005,2026-05-08,3694.88,Repeated refund pattern,processed
+RET-0041,ORD-00385,P006,C068,2026-04-24,3999.2,Damaged in transit,processed
+RET-0042,ORD-00397,P007,C031,2026-02-11,1519.2,Size or fit issue,pending
+RET-0043,ORD-00399,P003,C029,2026-07-15,6598,Not as described,processed
+RET-0044,ORD-00419,P001,C023,2026-03-02,3998.4,Quality concern,processed
+RET-0045,ORD-00456,P001,C001,2026-03-31,1374.45,Repeated refund pattern,processed
+RET-0046,ORD-00459,P001,C001,2026-05-26,2199.12,Damaged in transit,processed
+RET-0047,ORD-00469,P001,C006,2026-02-03,1374.45,Not as described,processed
+RET-0048,ORD-00474,P003,C001,2026-03-03,2507.24,Quality concern,processed

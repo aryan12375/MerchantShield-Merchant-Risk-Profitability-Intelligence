@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "slicerAlertDateRisk",
+  "position": {
+    "x": 405,
+    "y": 25,
+    "z": 1020,
+    "width": 420,
+    "height": 80,
+    "tabOrder": 20
+  },
+  "annotations": [
+    {
+      "name": "MerchantShieldFilterScope",
+      "value": "Page-scoped alert-generation date; recommendation generation dates remain a distinct role."
+    }
+  ],
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Alerts"
+                    }
+                  },
+                  "Property": "generated_at"
+                }
+              },
+              "queryRef": "Risk Alerts.generated_at",
+              "nativeQueryRef": "Risk alert generated date"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

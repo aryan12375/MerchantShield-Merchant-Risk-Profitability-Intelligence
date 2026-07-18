@@ -1,0 +1,1392 @@
+{
+  "name": "MerchantShield",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "tables": [
+      {
+        "name": "Merchants",
+        "columns": [
+          {
+            "name": "merchant_id",
+            "dataType": "string",
+            "sourceColumn": "merchant_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "business_name",
+            "dataType": "string",
+            "sourceColumn": "business_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "marketplace",
+            "dataType": "string",
+            "sourceColumn": "marketplace",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "opening_cash_balance",
+            "dataType": "double",
+            "sourceColumn": "opening_cash_balance",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "reserve_balance",
+            "dataType": "double",
+            "sourceColumn": "reserve_balance",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "plan",
+            "dataType": "string",
+            "sourceColumn": "plan",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "currency",
+            "dataType": "string",
+            "sourceColumn": "currency",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Merchants",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo\\merchants.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(PromotedHeaders, {{\"merchant_id\", type text}, {\"business_name\", type text}, {\"marketplace\", type text}, {\"opening_cash_balance\", type number}, {\"reserve_balance\", type number}, {\"plan\", type text}, {\"currency\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Orders",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "merchant_id",
+            "dataType": "string",
+            "sourceColumn": "merchant_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quantity",
+            "dataType": "int64",
+            "sourceColumn": "quantity",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "sale_price",
+            "dataType": "double",
+            "sourceColumn": "sale_price",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "discount",
+            "dataType": "double",
+            "sourceColumn": "discount",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delivery_date",
+            "dataType": "dateTime",
+            "sourceColumn": "delivery_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "marketplace",
+            "dataType": "string",
+            "sourceColumn": "marketplace",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "device_id",
+            "dataType": "string",
+            "sourceColumn": "device_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Orders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo\\orders.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(PromotedHeaders, {{\"order_id\", type text}, {\"merchant_id\", type text}, {\"order_date\", type date}, {\"product_id\", type text}, {\"quantity\", Int64.Type}, {\"sale_price\", type number}, {\"discount\", type number}, {\"customer_id\", type text}, {\"status\", type text}, {\"delivery_date\", type date}, {\"marketplace\", type text}, {\"city\", type text}, {\"device_id\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Payments",
+        "columns": [
+          {
+            "name": "payment_id",
+            "dataType": "string",
+            "sourceColumn": "payment_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_date",
+            "dataType": "dateTime",
+            "sourceColumn": "payment_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "method",
+            "dataType": "string",
+            "sourceColumn": "method",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "amount",
+            "dataType": "double",
+            "sourceColumn": "amount",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "payment_status",
+            "dataType": "string",
+            "sourceColumn": "payment_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "failure_reason",
+            "dataType": "string",
+            "sourceColumn": "failure_reason",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Payments",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo\\payments.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(PromotedHeaders, {{\"payment_id\", type text}, {\"order_id\", type text}, {\"payment_date\", type date}, {\"method\", type text}, {\"amount\", type number}, {\"payment_status\", type text}, {\"failure_reason\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Settlements",
+        "columns": [
+          {
+            "name": "settlement_id",
+            "dataType": "string",
+            "sourceColumn": "settlement_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_id",
+            "dataType": "string",
+            "sourceColumn": "payment_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "settlement_date",
+            "dataType": "dateTime",
+            "sourceColumn": "settlement_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "gross_amount",
+            "dataType": "double",
+            "sourceColumn": "gross_amount",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "platform_fee",
+            "dataType": "double",
+            "sourceColumn": "platform_fee",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "payment_fee",
+            "dataType": "double",
+            "sourceColumn": "payment_fee",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "reserve_held",
+            "dataType": "double",
+            "sourceColumn": "reserve_held",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "settled_amount",
+            "dataType": "double",
+            "sourceColumn": "settled_amount",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Settlements",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo\\settlements.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(PromotedHeaders, {{\"settlement_id\", type text}, {\"payment_id\", type text}, {\"settlement_date\", type date}, {\"gross_amount\", type number}, {\"platform_fee\", type number}, {\"payment_fee\", type number}, {\"reserve_held\", type number}, {\"settled_amount\", type number}, {\"status\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Returns",
+        "columns": [
+          {
+            "name": "return_id",
+            "dataType": "string",
+            "sourceColumn": "return_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "return_date",
+            "dataType": "dateTime",
+            "sourceColumn": "return_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "refund_amount",
+            "dataType": "double",
+            "sourceColumn": "refund_amount",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "reason",
+            "dataType": "string",
+            "sourceColumn": "reason",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Returns",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo\\returns.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(PromotedHeaders, {{\"return_id\", type text}, {\"order_id\", type text}, {\"product_id\", type text}, {\"customer_id\", type text}, {\"return_date\", type date}, {\"refund_amount\", type number}, {\"reason\", type text}, {\"status\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Expenses",
+        "columns": [
+          {
+            "name": "expense_id",
+            "dataType": "string",
+            "sourceColumn": "expense_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "merchant_id",
+            "dataType": "string",
+            "sourceColumn": "merchant_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "expense_date",
+            "dataType": "dateTime",
+            "sourceColumn": "expense_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "expense_type",
+            "dataType": "string",
+            "sourceColumn": "expense_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "amount",
+            "dataType": "double",
+            "sourceColumn": "amount",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "due_date",
+            "dataType": "dateTime",
+            "sourceColumn": "due_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Expenses",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo\\expenses.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(PromotedHeaders, {{\"expense_id\", type text}, {\"merchant_id\", type text}, {\"expense_date\", type date}, {\"expense_type\", type text}, {\"amount\", type number}, {\"due_date\", type date}, {\"status\", type text}, {\"product_id\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Products",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "merchant_id",
+            "dataType": "string",
+            "sourceColumn": "merchant_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_cost",
+            "dataType": "double",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "selling_price",
+            "dataType": "double",
+            "sourceColumn": "selling_price",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "delivery_cost",
+            "dataType": "double",
+            "sourceColumn": "delivery_cost",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "inventory_on_hand",
+            "dataType": "int64",
+            "sourceColumn": "inventory_on_hand",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "reorder_point",
+            "dataType": "int64",
+            "sourceColumn": "reorder_point",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "supplier_lead_days",
+            "dataType": "int64",
+            "sourceColumn": "supplier_lead_days",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "return_rate",
+            "dataType": "double",
+            "sourceColumn": "return_rate",
+            "summarizeBy": "sum",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Products",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo\\products.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(PromotedHeaders, {{\"product_id\", type text}, {\"merchant_id\", type text}, {\"sku\", type text}, {\"product_name\", type text}, {\"category\", type text}, {\"unit_cost\", type number}, {\"selling_price\", type number}, {\"delivery_cost\", type number}, {\"inventory_on_hand\", Int64.Type}, {\"reorder_point\", Int64.Type}, {\"supplier_lead_days\", Int64.Type}, {\"return_rate\", type number}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Inventory",
+        "columns": [
+          {
+            "name": "inventory_id",
+            "dataType": "string",
+            "sourceColumn": "inventory_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "snapshot_date",
+            "dataType": "dateTime",
+            "sourceColumn": "snapshot_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "opening_stock",
+            "dataType": "int64",
+            "sourceColumn": "opening_stock",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "purchases",
+            "dataType": "int64",
+            "sourceColumn": "purchases",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "sold_units",
+            "dataType": "int64",
+            "sourceColumn": "sold_units",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "returned_units",
+            "dataType": "int64",
+            "sourceColumn": "returned_units",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "closing_stock",
+            "dataType": "int64",
+            "sourceColumn": "closing_stock",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "reorder_point",
+            "dataType": "int64",
+            "sourceColumn": "reorder_point",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Inventory",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo\\inventory.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(PromotedHeaders, {{\"inventory_id\", type text}, {\"product_id\", type text}, {\"snapshot_date\", type date}, {\"opening_stock\", Int64.Type}, {\"purchases\", Int64.Type}, {\"sold_units\", Int64.Type}, {\"returned_units\", Int64.Type}, {\"closing_stock\", Int64.Type}, {\"reorder_point\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Daily Cashflow",
+        "columns": [
+          {
+            "name": "merchant_id",
+            "dataType": "string",
+            "sourceColumn": "merchant_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "forecast_date",
+            "dataType": "dateTime",
+            "sourceColumn": "forecast_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "opening_balance",
+            "dataType": "double",
+            "sourceColumn": "opening_balance",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "scheduled_settlements",
+            "dataType": "double",
+            "sourceColumn": "scheduled_settlements",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "estimated_sales",
+            "dataType": "double",
+            "sourceColumn": "estimated_sales",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "expected_refunds",
+            "dataType": "double",
+            "sourceColumn": "expected_refunds",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "advertising_payments",
+            "dataType": "double",
+            "sourceColumn": "advertising_payments",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "supplier_payments",
+            "dataType": "double",
+            "sourceColumn": "supplier_payments",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "operating_expenses",
+            "dataType": "double",
+            "sourceColumn": "operating_expenses",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "estimated_fees",
+            "dataType": "double",
+            "sourceColumn": "estimated_fees",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "expected_inflows",
+            "dataType": "double",
+            "sourceColumn": "expected_inflows",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "expected_outflows",
+            "dataType": "double",
+            "sourceColumn": "expected_outflows",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "closing_balance",
+            "dataType": "double",
+            "sourceColumn": "closing_balance",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "is_shortage",
+            "dataType": "boolean",
+            "sourceColumn": "is_shortage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rounding_adjustment",
+            "dataType": "double",
+            "sourceColumn": "rounding_adjustment",
+            "summarizeBy": "sum",
+            "formatString": "₹0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Daily Cashflow",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo\\daily_cashflow.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(PromotedHeaders, {{\"merchant_id\", type text}, {\"forecast_date\", type date}, {\"opening_balance\", type number}, {\"scheduled_settlements\", type number}, {\"estimated_sales\", type number}, {\"expected_refunds\", type number}, {\"advertising_payments\", type number}, {\"supplier_payments\", type number}, {\"operating_expenses\", type number}, {\"estimated_fees\", type number}, {\"expected_inflows\", type number}, {\"expected_outflows\", type number}, {\"closing_balance\", type number}, {\"is_shortage\", type logical}, {\"rounding_adjustment\", type number}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Product Profitability",
+        "columns": [
+          {
+            "name": "merchant_id",
+            "dataType": "string",
+            "sourceColumn": "merchant_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gross_revenue",
+            "dataType": "double",
+            "sourceColumn": "gross_revenue",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "discount_amount",
+            "dataType": "double",
+            "sourceColumn": "discount_amount",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "refunded_revenue",
+            "dataType": "double",
+            "sourceColumn": "refunded_revenue",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "cancellation_value",
+            "dataType": "double",
+            "sourceColumn": "cancellation_value",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "product_cost",
+            "dataType": "double",
+            "sourceColumn": "product_cost",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "platform_fees",
+            "dataType": "double",
+            "sourceColumn": "platform_fees",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "delivery_cost",
+            "dataType": "double",
+            "sourceColumn": "delivery_cost",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "advertising",
+            "dataType": "double",
+            "sourceColumn": "advertising",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "actual_contribution_profit",
+            "dataType": "double",
+            "sourceColumn": "actual_contribution_profit",
+            "summarizeBy": "sum",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "contribution_margin",
+            "dataType": "double",
+            "sourceColumn": "contribution_margin",
+            "summarizeBy": "sum",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "return_rate",
+            "dataType": "double",
+            "sourceColumn": "return_rate",
+            "summarizeBy": "sum",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "inventory_on_hand",
+            "dataType": "int64",
+            "sourceColumn": "inventory_on_hand",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "inventory_days",
+            "dataType": "int64",
+            "sourceColumn": "inventory_days",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Product Profitability",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo\\product_profitability.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(PromotedHeaders, {{\"merchant_id\", type text}, {\"product_id\", type text}, {\"sku\", type text}, {\"product_name\", type text}, {\"category\", type text}, {\"gross_revenue\", type number}, {\"discount_amount\", type number}, {\"refunded_revenue\", type number}, {\"cancellation_value\", type number}, {\"product_cost\", type number}, {\"platform_fees\", type number}, {\"delivery_cost\", type number}, {\"advertising\", type number}, {\"actual_contribution_profit\", type number}, {\"contribution_margin\", type number}, {\"return_rate\", type number}, {\"inventory_on_hand\", Int64.Type}, {\"inventory_days\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Risk Alerts",
+        "columns": [
+          {
+            "name": "alert_id",
+            "dataType": "string",
+            "sourceColumn": "alert_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "merchant_id",
+            "dataType": "string",
+            "sourceColumn": "merchant_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "entity_type",
+            "dataType": "string",
+            "sourceColumn": "entity_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "entity_id",
+            "dataType": "string",
+            "sourceColumn": "entity_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "risk_score",
+            "dataType": "int64",
+            "sourceColumn": "risk_score",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "risk_level",
+            "dataType": "string",
+            "sourceColumn": "risk_level",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "title",
+            "dataType": "string",
+            "sourceColumn": "title",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reason",
+            "dataType": "string",
+            "sourceColumn": "reason",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "recommended_action",
+            "dataType": "string",
+            "sourceColumn": "recommended_action",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "generated_at",
+            "dataType": "dateTime",
+            "sourceColumn": "generated_at",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Risk Alerts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo\\risk_alerts.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(PromotedHeaders, {{\"alert_id\", type text}, {\"merchant_id\", type text}, {\"entity_type\", type text}, {\"entity_id\", type text}, {\"risk_score\", Int64.Type}, {\"risk_level\", type text}, {\"title\", type text}, {\"reason\", type text}, {\"recommended_action\", type text}, {\"status\", type text}, {\"generated_at\", type date}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Recommendations",
+        "columns": [
+          {
+            "name": "recommendation_id",
+            "dataType": "string",
+            "sourceColumn": "recommendation_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "merchant_id",
+            "dataType": "string",
+            "sourceColumn": "merchant_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "severity",
+            "dataType": "string",
+            "sourceColumn": "severity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "subject",
+            "dataType": "string",
+            "sourceColumn": "subject",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "recommendation",
+            "dataType": "string",
+            "sourceColumn": "recommendation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "potential_impact",
+            "dataType": "string",
+            "sourceColumn": "potential_impact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "generated_at",
+            "dataType": "dateTime",
+            "sourceColumn": "generated_at",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Recommendations",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo\\recommendations.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(PromotedHeaders, {{\"recommendation_id\", type text}, {\"merchant_id\", type text}, {\"severity\", type text}, {\"subject\", type text}, {\"recommendation\", type text}, {\"potential_impact\", type text}, {\"status\", type text}, {\"generated_at\", type date}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Measures",
+        "columns": [
+          {
+            "name": "Value",
+            "dataType": "int64",
+            "sourceColumn": "Value",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Gross Sales",
+            "expression": "SUMX(Orders, Orders[quantity] * Orders[sale_price])",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Discounts",
+            "expression": "SUM(Orders[discount])",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Cancellation Value",
+            "expression": "CALCULATE(SUMX(Orders, Orders[quantity] * Orders[sale_price] - Orders[discount]), Orders[status] IN {\"cancelled\", \"failed\", \"rejected\"})",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Net Sales",
+            "expression": "[Gross Sales] - [Discounts] - [Cancellation Value]",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Refunds",
+            "expression": "CALCULATE(SUM(Returns[refund_amount]), FILTER(Orders, NOT (Orders[status] IN {\"cancelled\", \"failed\", \"rejected\"})))",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Product Cost",
+            "expression": "CALCULATE(SUMX(Orders, Orders[quantity] * RELATED(Products[unit_cost])), FILTER(Orders, NOT (Orders[status] IN {\"cancelled\", \"failed\", \"rejected\"})))",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Delivery Cost",
+            "expression": "CALCULATE(SUMX(Orders, Orders[quantity] * RELATED(Products[delivery_cost])), FILTER(Orders, NOT (Orders[status] IN {\"cancelled\", \"failed\", \"rejected\"})))",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Platform Fees",
+            "expression": "CALCULATE(SUM(Settlements[platform_fee]), FILTER(Orders, NOT (Orders[status] IN {\"cancelled\", \"failed\", \"rejected\"})))",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Payment Fees",
+            "expression": "CALCULATE(SUM(Settlements[payment_fee]), FILTER(Orders, NOT (Orders[status] IN {\"cancelled\", \"failed\", \"rejected\"})))",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Advertising",
+            "expression": "CALCULATE(SUM(Expenses[amount]), Expenses[expense_type] = \"Advertising\", TREATAS(VALUES(Products[product_id]), Expenses[product_id]))",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Contribution Profit",
+            "expression": "[Net Sales] - [Refunds] - [Product Cost] - [Delivery Cost] - [Platform Fees] - [Payment Fees] - [Advertising]",
+            "formatString": "₹#,##0;[Red]-₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Contribution Margin",
+            "expression": "DIVIDE([Contribution Profit], [Net Sales] - [Refunds], 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Operating Overhead",
+            "expression": "CALCULATE(SUM(Expenses[amount]), NOT (Expenses[expense_type] IN {\"Advertising\", \"Inventory purchase\"}))",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Operating Profit",
+            "expression": "[Contribution Profit] - [Operating Overhead]",
+            "formatString": "₹#,##0;[Red]-₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Settled Cash",
+            "expression": "SUMX(FILTER(Settlements, Settlements[status] IN {\"settled\", \"paid\", \"completed\"} || (NOT(ISBLANK(Settlements[settlement_date])) && Settlements[settled_amount] > 0)), Settlements[settled_amount])",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Pending Settlement Gross",
+            "expression": "SUMX(FILTER(Settlements, NOT(Settlements[status] IN {\"settled\", \"paid\", \"completed\"} || (NOT(ISBLANK(Settlements[settlement_date])) && Settlements[settled_amount] > 0))), Settlements[gross_amount])",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Pending Settlements",
+            "expression": "SUMX(FILTER(Settlements, NOT(Settlements[status] IN {\"settled\", \"paid\", \"completed\"} || (NOT(ISBLANK(Settlements[settlement_date])) && Settlements[settled_amount] > 0))), MAX(0, Settlements[gross_amount] - Settlements[platform_fee] - Settlements[payment_fee] - Settlements[reserve_held]))",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Refund Rate",
+            "expression": "DIVIDE(CALCULATE(DISTINCTCOUNT(Returns[order_id]), FILTER(Orders, NOT (Orders[status] IN {\"cancelled\", \"failed\", \"rejected\"}))), CALCULATE(DISTINCTCOUNT(Orders[order_id]), FILTER(Orders, NOT (Orders[status] IN {\"cancelled\", \"failed\", \"rejected\"}))), 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Healthy Orders",
+            "expression": "1 - [Refund Rate]",
+            "formatString": "0.0%",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Refund Risk Score",
+            "expression": "MIN(100, 23 + CALCULATE(COUNTROWS(Returns), Returns[reason] = \"Repeated refund pattern\") * 4 + CALCULATE(COUNTROWS(Settlements), Settlements[status] = \"delayed\"))",
+            "formatString": "0 \"/100\"",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Cash Runway Days",
+            "expression": "VAR AsOfDate = MIN('Daily Cashflow'[forecast_date]) - 1 VAR ShortageDate = MINX(FILTER(ALLSELECTED('Daily Cashflow'), 'Daily Cashflow'[closing_balance] < 0), 'Daily Cashflow'[forecast_date]) RETURN IF(ISBLANK(ShortageDate), BLANK(), MAX(0, DATEDIFF(AsOfDate, ShortageDate, DAY)))",
+            "formatString": "0 \"days\"",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Forecast Closing Cash",
+            "expression": "MAXX(TOPN(1, 'Daily Cashflow', 'Daily Cashflow'[forecast_date], DESC), 'Daily Cashflow'[closing_balance])",
+            "formatString": "₹#,##0;[Red]-₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Minimum Forecast Cash",
+            "expression": "MIN('Daily Cashflow'[closing_balance])",
+            "formatString": "₹#,##0;[Red]-₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Expected Inflows",
+            "expression": "SUM('Daily Cashflow'[expected_inflows])",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Expected Outflows",
+            "expression": "SUM('Daily Cashflow'[expected_outflows])",
+            "formatString": "₹#,##0",
+            "displayFolder": "Merchant health"
+          },
+          {
+            "name": "Open Risk Alerts",
+            "expression": "CALCULATE(COUNTROWS('Risk Alerts'), 'Risk Alerts'[status] = \"open\")",
+            "formatString": "0",
+            "displayFolder": "Merchant health"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [Value = Int64.Type], {{1}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rel_products_merchants",
+        "fromTable": "Products",
+        "fromColumn": "merchant_id",
+        "toTable": "Merchants",
+        "toColumn": "merchant_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_expenses_merchants",
+        "fromTable": "Expenses",
+        "fromColumn": "merchant_id",
+        "toTable": "Merchants",
+        "toColumn": "merchant_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_cashflow_merchants",
+        "fromTable": "Daily Cashflow",
+        "fromColumn": "merchant_id",
+        "toTable": "Merchants",
+        "toColumn": "merchant_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_risk_merchants",
+        "fromTable": "Risk Alerts",
+        "fromColumn": "merchant_id",
+        "toTable": "Merchants",
+        "toColumn": "merchant_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_recommendations_merchants",
+        "fromTable": "Recommendations",
+        "fromColumn": "merchant_id",
+        "toTable": "Merchants",
+        "toColumn": "merchant_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_orders_products",
+        "fromTable": "Orders",
+        "fromColumn": "product_id",
+        "toTable": "Products",
+        "toColumn": "product_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_payments_orders",
+        "fromTable": "Payments",
+        "fromColumn": "order_id",
+        "toTable": "Orders",
+        "toColumn": "order_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_settlements_payments",
+        "fromTable": "Settlements",
+        "fromColumn": "payment_id",
+        "toTable": "Payments",
+        "toColumn": "payment_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_returns_orders",
+        "fromTable": "Returns",
+        "fromColumn": "order_id",
+        "toTable": "Orders",
+        "toColumn": "order_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_inventory_products",
+        "fromTable": "Inventory",
+        "fromColumn": "product_id",
+        "toTable": "Products",
+        "toColumn": "product_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_profit_products",
+        "fromTable": "Product Profitability",
+        "fromColumn": "product_id",
+        "toTable": "Products",
+        "toColumn": "product_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "MerchantShieldDataPath",
+        "value": "C:\\Users\\aryan\\Downloads\\portfolio\\MerchantShield\\sample_data\\demo"
+      }
+    ]
+  }
+}

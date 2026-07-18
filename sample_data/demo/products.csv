@@ -1,0 +1,9 @@
+product_id,merchant_id,sku,product_name,category,unit_cost,selling_price,delivery_cost,inventory_on_hand,reorder_point,supplier_lead_days,return_rate
+P001,M001,MS-RUN-01,UrbanFlex Running Shoes,Footwear,1050,2499,145,152,55,14,0.17
+P002,M001,MS-TEE-02,Everyday Cotton Tee,Apparel,310,899,75,286,90,9,0.07
+P003,M001,MS-DEN-03,Essential Denim Jacket,Apparel,1450,3299,125,86,35,18,0.13
+P004,M001,MS-AUD-04,Aura Wireless Earbuds,Electronics,1320,2799,85,134,42,12,0.05
+P005,M001,MS-TOT-05,Minimal Leather Tote,Accessories,890,2199,110,101,38,16,0.11
+P006,M001,MS-WAT-06,SmartFit Watch S2,Electronics,2720,4999,95,74,28,21,0.04
+P007,M001,MS-LMP-07,HomeDesk Focus Lamp,Home,730,1899,140,118,40,13,0.06
+P008,M001,MS-FLS-08,Travel Hydration Flask,Home,390,1199,90,242,75,8,0.03

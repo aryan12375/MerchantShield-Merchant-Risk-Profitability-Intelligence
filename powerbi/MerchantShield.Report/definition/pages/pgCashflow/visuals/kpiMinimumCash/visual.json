@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "kpiMinimumCash",
+  "position": {
+    "x": 895,
+    "y": 125,
+    "z": 1016,
+    "width": 360,
+    "height": 135,
+    "tabOrder": 16
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Minimum Forecast Cash"
+                }
+              },
+              "queryRef": "Measures.Minimum Forecast Cash",
+              "nativeQueryRef": "Minimum Forecast Cash"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

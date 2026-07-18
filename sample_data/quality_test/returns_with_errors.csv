@@ -1,0 +1,13 @@
+return_id,order_id,product_id,customer_id,return_date,refund_amount,reason,status
+RET-0001,ORD-00001,P003,C001,2026-04-18,99999,Repeated refund pattern,processed
+RET-0002,ORD-00014,P002,C031,2026-02-09,899,Size or fit issue,processed
+RET-0003,ORD-00020,P001,C040,2026-02-23,1999.2,Quality concern,pending
+RET-0004,ORD-00032,P003,C019,2026-06-14,3134.05,Size or fit issue,processed
+RET-0005,ORD-00034,P005,C002,2026-03-08,2418.9,Changed mind,processed
+RET-0006,ORD-00037,P003,C004,2026-04-30,1814.45,Size or fit issue,processed
+RET-0007,ORD-00053,P001,C061,2026-05-04,2499,Quality concern,processed
+RET-0008,ORD-00061,P001,C053,2026-05-16,1374.45,Quality concern,processed
+RET-0009,ORD-00075,P008,C030,2026-02-23,659.45,Damaged in transit,processed
+RET-0010,ORD-00082,P008,C036,2026-05-11,593.5,Size or fit issue,processed
+RET-0011,ORD-00089,P002,C015,2026-03-02,632.9,Size or fit issue,processed
+RET-0012,ORD-00092,P002,C002,2026-07-10,719.2,Repeated refund pattern,pending

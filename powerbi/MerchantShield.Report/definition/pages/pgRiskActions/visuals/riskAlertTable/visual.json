@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "riskAlertTable",
+  "position": {
+    "x": 25,
+    "y": 285,
+    "z": 1025,
+    "width": 1230,
+    "height": 320,
+    "tabOrder": 25
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Alerts"
+                    }
+                  },
+                  "Property": "risk_level"
+                }
+              },
+              "queryRef": "Risk Alerts.risk_level",
+              "nativeQueryRef": "risk_level"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Alerts"
+                    }
+                  },
+                  "Property": "title"
+                }
+              },
+              "queryRef": "Risk Alerts.title",
+              "nativeQueryRef": "title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Alerts"
+                    }
+                  },
+                  "Property": "risk_score"
+                }
+              },
+              "queryRef": "Risk Alerts.risk_score",
+              "nativeQueryRef": "risk_score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Alerts"
+                    }
+                  },
+                  "Property": "reason"
+                }
+              },
+              "queryRef": "Risk Alerts.reason",
+              "nativeQueryRef": "reason"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Alerts"
+                    }
+                  },
+                  "Property": "recommended_action"
+                }
+              },
+              "queryRef": "Risk Alerts.recommended_action",
+              "nativeQueryRef": "recommended_action"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Alerts"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "Risk Alerts.status",
+              "nativeQueryRef": "status"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

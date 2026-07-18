@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "slicerMerchantCashflow",
+  "position": {
+    "x": 25,
+    "y": 25,
+    "z": 1011,
+    "width": 360,
+    "height": 80,
+    "tabOrder": 11
+  },
+  "annotations": [
+    {
+      "name": "MerchantShieldFilterScope",
+      "value": "All cash-flow page visuals through the merchant relationship graph."
+    }
+  ],
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Merchants"
+                    }
+                  },
+                  "Property": "business_name"
+                }
+              },
+              "queryRef": "Merchants.business_name",
+              "nativeQueryRef": "Merchant"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "syncGroup": {
+      "groupName": "MerchantShieldMerchant",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,63 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+.qa-venv/
+.tmp_pydeps/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Streamlit
+**/.streamlit/secrets.toml
+
+# Runtime data and local databases
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+data/raw/
+data/validated/
+data/processed/
+sample_data/generated/
+validation_reports/
+exports/
+output/
+tmp/
+*.inspect.ndjson
+
+# Logs and OS/editor state
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Packaging/build output
+node_modules/
+build/
+dist/
+*.egg-info/
+
+# Power BI local/cache artifacts (the authored .pbix may be committed intentionally)
+powerbi/.pbi/
+powerbi/.cache/
+*.pbix.tmp
+
+# Docker/local overrides
+docker-compose.override.yml
